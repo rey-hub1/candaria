@@ -1,88 +1,30 @@
 # Candaria
 
-Aplikasi web berbasis Laravel + React (Inertia.js) + Tailwind CSS dengan dukungan PWA.
+Aplikasi kasir dan pengelolaan kantin berbasis web. Catat transaksi, stok titipan, dan setoran penjual. Candaria juga menyediakan laporan penjualan dan marketplace siswa yang dapat diaktifkan sesuai kebutuhan.
 
-## Requirement
+## Menjalankan di komputer sendiri
 
-Pastikan sudah terinstall:
-
-- **PHP** >= 8.2
-- **Composer** >= 2.x
-- **Node.js** >= 18.x
-- **Git**
-
-> Database menggunakan **SQLite** — tidak perlu install MySQL/PostgreSQL.
-
----
-
-## Instalasi
-
-### 1. Clone repository
+Siapkan PHP 8.3 atau lebih baru dengan dukungan PDO SQLite, Composer 2, dan Node.js 20.19 atau 22.12 ke atas. Konfigurasi bawaan memakai SQLite.
 
 ```bash
 git clone https://github.com/rey-hub1/candaria.git
 cd candaria
-```
-
-### 2. Install PHP dependencies
-
-```bash
 composer install
-```
-
-### 3. Install Node dependencies
-
-```bash
-npm install
-```
-
-### 4. Setup environment
-
-```bash
+npm ci
 cp .env.example .env
 php artisan key:generate
-```
-
-### 5. Setup database
-
-```bash
 touch database/database.sqlite
 php artisan migrate --seed
 ```
 
-### 6. Jalankan aplikasi
+Jalankan `php artisan serve` dan `npm run dev` di terminal terpisah, lalu buka [http://localhost:8000](http://localhost:8000). Seeder mengisi akun dan data awal untuk pengembangan lokal.
 
-Buka **2 terminal** secara bersamaan:
+Untuk membangun aset produksi, jalankan `npm run build`. Jalankan `composer test` untuk menguji aplikasi.
 
-**Terminal 1 — Backend:**
-```bash
-php artisan serve
-```
+## Teknologi
 
-**Terminal 2 — Frontend:**
-```bash
-npm run dev
-```
+Laravel 13, React, Inertia.js, Tailwind CSS 4, Vite, dan SQLite. Antarmuka web mendukung PWA.
 
-### 7. Buka di browser
+## Lisensi
 
-```
-http://localhost:8000
-```
-
----
-
-## Build untuk production
-
-```bash
-npm run build
-php artisan optimize
-```
-
-## Tech Stack
-
-- **Backend:** Laravel 13
-- **Frontend:** React + Inertia.js
-- **Styling:** Tailwind CSS v4
-- **Database:** SQLite
-- **Build Tool:** Vite
+[MIT](LICENSE).
